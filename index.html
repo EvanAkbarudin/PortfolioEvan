@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evan Akbarudin - Frontend Developer</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Prevent dark mode flash -->
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#fafafa', 100: '#f5f5f5', 200: '#e5e5e5',
+                            300: '#d4d4d4', 400: '#a3a3a3', 500: '#737373',
+                            600: '#525252', 700: '#404040', 800: '#262626',
+                            900: '#171717', 950: '#0a0a0a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Inline overrides - highest priority -->
+    <style>
+        body { background-color: #ffffff !important; }
+        .dark body, html.dark body { background-color: #0a0a0a !important; color: #f0f0f0 !important; }
+
+        /* Sections light */
+        #about        { background-color: #ffffff !important; }
+        #projects     { background-color: #f5f5f5 !important; }
+        #tools        { background-color: #fafafa !important; }
+        #certificates { background-color: #ffffff !important; }
+        #experience   { background-color: #f5f5f5 !important; }
+
+        /* Sections dark */
+        html.dark #about, .dark #about               { background-color: #111111 !important; }
+        html.dark #projects, .dark #projects         { background-color: #0a0a0a !important; }
+        html.dark #tools, .dark #tools               { background-color: #0d0d0d !important; }
+        html.dark #certificates, .dark #certificates { background-color: #111111 !important; }
+        html.dark #experience, .dark #experience     { background-color: #0a0a0a !important; }
+
+        /* Nav dark */
+        html.dark nav, .dark nav { background: rgba(5,5,5,0.97) !important; border-color: #222 !important; }
+
+        /* Cards dark */
+        html.dark .project-card, .dark .project-card         { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
+        html.dark .certificate-card, .dark .certificate-card { background-color: #1a1a1a !important; }
+        html.dark .tool-card, .dark .tool-card               { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
+        html.dark .experience-card, .dark .experience-card   { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
+        html.dark .education-card, .dark .education-card     { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
+        html.dark .achievement-card, .dark .achievement-card { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
+
+        /* Footer dark */
+        html.dark footer, .dark footer { background-color: #050505 !important; }
+
+        /* Hero */
+        .hero-gradient { background-color: #ffffff !important; }
+        html.dark .hero-gradient, .dark .hero-gradient { background-color: #0a0a0a !important; }
+    </style>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="font-poppins">
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="certificate-modal">
+        <div class="certificate-modal-content">
+            <button class="certificate-modal-close" onclick="closeCertificateModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="certificateModalImage" class="certificate-modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-950/95 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-800 transition-transform duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#home" class="text-xl font-bold gradient-text">Evan.dev</a>
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#home" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">About</a>
+                    <a href="#projects" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Projects</a>
+                    <a href="#tools" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Tools</a>
+                    <a href="#certificates" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Certificates</a>
+                    <a href="#experience" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Experience</a>
+                    <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 text-sm font-medium">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="toggle-switch" aria-label="Toggle dark mode">
+                        <div class="toggle-slider">
+                            <i id="toggle-icon" class="fas fa-sun"></i>
+                        </div>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 px-4 py-3 space-y-1">
+            <a href="#home" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Home</a>
+            <a href="#about" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">About</a>
+            <a href="#projects" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Projects</a>
+            <a href="#tools" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Tools</a>
+            <a href="#certificates" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Certificates</a>
+            <a href="#experience" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Experience</a>
+            <a href="#contact" class="block text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2 text-sm font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <!-- Text Content -->
+                <div class="flex-1 text-center lg:text-left" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        <span class="w-2 h-2 bg-gray-500 rounded-full animate-pulse"></span>
+                        Available for opportunities
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
+                        Hi, I'm <span class="gradient-text">Evan Akbarudin</span>
+                    </h1>
+                    <div class="text-2xl md:text-3xl font-semibold text-gray-600 dark:text-gray-300 mb-6 h-10">
+                        <span id="typewriter" class="gradient-text"></span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-lg mb-8 max-w-xl leading-relaxed">
+                        Fresh graduate from Universitas Paramadina with a passion for building modern, responsive web applications. Bootcamp graduate from DBS Foundation x Dicoding.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start mb-10">
+                        <a href="#projects" class="btn-primary">
+                            <i class="fas fa-code mr-2"></i> View My Work
+                        </a>
+                        <a href="CV-EvanAkbarudin.pdf" download class="btn-secondary">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="text-2xl font-bold gradient-text"><span class="counter" data-target="5">0</span> <span class="text-sm">Mo</span></div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Bootcamp</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="text-2xl font-bold gradient-text"><span class="counter" data-target="2">0</span></div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Internships</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="text-2xl font-bold gradient-text"><span class="counter" data-target="12">0</span>+</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Projects</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="text-2xl font-bold gradient-text">3.66</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">GPA</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Profile Image -->
+                <div class="flex-shrink-0" data-aos="fade-left">
+                    <div class="relative">
+                        <div class="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-gray-200 dark:border-gray-700 shadow-2xl">
+                            <img src="image/profile.jpeg" alt="Evan Akbarudin" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="absolute -top-4 -right-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 shadow-lg">
+                            <div class="flex items-center gap-2">
+                                <i class="fab fa-react text-blue-500 text-lg"></i>
+                                <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">React</span>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 shadow-lg">
+                            <div class="flex items-center gap-2">
+                                <i class="fab fa-node-js text-green-500 text-lg"></i>
+                                <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    About <span class="gradient-text">Me</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                    A passionate frontend developer with fullstack capabilities
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Frontend Developer with Fullstack Capabilities</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                        I'm a fresh graduate from Universitas Paramadina (Information Systems, GPA 3.66) with hands-on experience in modern web development. I completed an intensive 5-month fullstack bootcamp with DBS Foundation x Dicoding.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        I continuously improve my craft through hands-on projects and real-world experience. I've interned at TransJakarta as a Research Field Surveys Intern and at HIMTI Paramadina as a Web Developer.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-code text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Clean Code</h4>
+                                <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Writing maintainable, readable code</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-mobile-alt text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Responsive Design</h4>
+                                <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Mobile-first approach always</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lightbulb text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Problem Solver</h4>
+                                <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Creative & analytical thinker</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Continuous Learner</h4>
+                                <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">Always updated with latest tech</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <!-- Skills -->
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Technical Skills</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">HTML & CSS</span><span class="text-sm text-gray-500">90%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">JavaScript</span><span class="text-sm text-gray-500">80%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:80%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">React & TypeScript</span><span class="text-sm text-gray-500">75%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:75%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">Node.js & Express</span><span class="text-sm text-gray-500">70%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:70%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">Tailwind CSS</span><span class="text-sm text-gray-500">85%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="text-sm font-medium text-gray-700 dark:text-gray-300">PostgreSQL</span><span class="text-sm text-gray-500">65%</span></div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2"><div class="bg-gradient-to-r from-gray-500 to-gray-700 h-2 rounded-full" style="width:65%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    My <span class="gradient-text">Projects</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                    Explore my frontend projects and learning journey. Specializing in modern JavaScript frameworks with fullstack knowledge.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1 - Weserve -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project1.png" alt="Weserve" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://weserve-psi.vercel.app" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Weserve</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A dummy service website built with modern web technologies, featuring responsive design and clean Tailwind CSS styling.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Tailwind</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://weserve-psi.vercel.app" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 - Vans Property -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project2.png" alt="Vans Property" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://vansproperty.vercel.app" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Vans Property</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A dummy real estate website showcasing property listings with responsive layout and professional design.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Bootstrap</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://vansproperty.vercel.app" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 - Katalog Elektronik -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project3.png" alt="Katalog Elektronik" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://katalog-produk-five.vercel.app" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Katalog Elektronik</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">An electronic product catalog website featuring product listings, search functionality, and modern responsive design.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://katalog-produk-five.vercel.app" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 - Kopi Kenangan Senja -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project4.png" alt="Kopi Kenangan Senja" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://kopi-kenangan-senja-vert.vercel.app/" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kopi Kenangan Senja</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">Interactive coffee shop website featuring add-to-cart functionality and shopping cart system with Alpine.js.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">Alpine.js</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://kopi-kenangan-senja-vert.vercel.app/" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 - Basmallah Food -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project5.png" alt="Basmallah Food" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://basmallah-food.vercel.app" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Basmallah Food</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">An e-commerce food delivery website with interactive menu and ordering system built with Bootstrap.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Bootstrap</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://basmallah-food.vercel.app" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 - Jingga Flowers -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project6.png" alt="Jingga Flowers" class="w-full h-full object-cover">
+                        <div class="project-image-overlay">
+                            <a href="https://jingga-flowerst.vercel.app/" target="_blank" class="project-action-btn">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Jingga Flowers</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A beautiful flower shop website featuring elegant design and modern layout with Tailwind CSS.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Tailwind</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-400">2024</span>
+                            <a href="https://jingga-flowerst.vercel.app/" target="_blank" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Projects 7-12 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project1.png" alt="Portfolio Website" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Portfolio Website</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A modern personal portfolio website with dark mode, smooth animations, and responsive design.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Tailwind</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project2.png" alt="Real Estate Platform" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Real Estate Platform</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A comprehensive real estate platform with property search, filtering, and detailed listings.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Bootstrap</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project3.png" alt="E-Commerce Store" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">E-Commerce Store</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A full-featured e-commerce store with product catalog, shopping cart, and checkout flow.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project4.png" alt="Restaurant Website" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Restaurant Website</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">An elegant restaurant website featuring menu display, reservation system, and gallery.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">Alpine.js</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project5.png" alt="Food Delivery App" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Food Delivery App</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A modern food delivery application with restaurant listings, menu browsing, and order tracking.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Bootstrap</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden card-hover project-card hidden-project" style="display:none;" data-aos="fade-up">
+                    <div class="project-image-container h-48 relative">
+                        <img src="image/project/project6.png" alt="Florist Website" class="w-full h-full object-cover">
+                        <div class="project-image-overlay"><a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Florist Website</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">A stunning florist website with product showcase and elegant design using Tailwind CSS.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">HTML</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">CSS</span>
+                            <span class="tech-tag bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                            <span class="tech-tag bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Tailwind</span>
+                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs text-gray-400">2024</span><a href="#" class="project-link">View Details <i class="fas fa-arrow-right text-xs"></i></a></div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Show More Button -->
+            <div class="text-center mt-12">
+                <button id="toggleProjectsBtn" class="btn-primary group">
+                    <span id="projectsBtnText">Show More Projects</span>
+                    <i id="projectsBtnIcon" class="fas fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOOLS SECTION ===== -->
+    <section id="tools" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    Tools & <span class="gradient-text">Technologies</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                    Technologies and tools I use to bring ideas to life.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-6 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/html.png" alt="HTML" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">HTML</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/css.png" alt="CSS" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">CSS</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/js.png" alt="JavaScript" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">JavaScript</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/ts.png" alt="TypeScript" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">TypeScript</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/react.png" alt="React" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">React</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/tailwind.png" alt="Tailwind" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Tailwind</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/bootstrap.png" alt="Bootstrap" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Bootstrap</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/Node.js.png" alt="Node.js" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Node.js</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/expressJs.webp" alt="Express.js" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Express.js</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/postgres.png" alt="PostgreSQL" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">PostgreSQL</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/git.png" alt="Git" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Git</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/github.png" alt="GitHub" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">GitHub</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/figma.png" alt="Figma" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Figma</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/canva.svg" alt="Canva" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Canva</h4>
+                </div>
+                <div class="tool-card bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 text-center w-24">
+                    <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center"><img src="image/tools/laragon.svg" alt="Laragon" class="w-full h-full object-contain"></div>
+                    <h4 class="text-xs font-semibold text-gray-700 dark:text-gray-300">Laragon</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATES SECTION ===== -->
+    <section id="certificates" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    My <span class="gradient-text">Certificates</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                    Professional certifications that validate my skills and expertise.
+                </p>
+            </div>
+
+            <!-- Featured Certificates -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12" data-aos="fade-up">
+                <!-- Bootcamp Certificate -->
+                <div class="certificate-card bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-700 rounded-2xl overflow-hidden shadow-lg">
+                    <div class="bg-gradient-to-r from-gray-700 to-gray-900 px-6 py-3 flex items-center justify-between">
+                        <span class="text-white font-bold text-sm uppercase tracking-wide">Bootcamp Certificate</span>
+                        <span class="bg-white text-gray-700 px-3 py-1 rounded-full text-xs font-bold">Featured</span>
+                    </div>
+                    <div class="aspect-video relative">
+                        <img src="image/sertifikat/sertifBootcampt.jpeg" alt="DBS Foundation x Dicoding Bootcamp" class="w-full h-full object-cover">
+                        <div class="certificate-overlay">
+                            <button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertifBootcampt.jpeg','Fullstack Developer Bootcamp','DBS Foundation x Dicoding','2026')">
+                                <i class="fas fa-eye"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg mr-3 object-contain">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">DBS Foundation x Dicoding</p>
+                                <p class="text-xs text-gray-500">Fullstack Development Bootcamp</p>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Fullstack Developer Bootcamp</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-3">Intensive 5-month bootcamp covering React, TypeScript, Node.js, Express.js, and PostgreSQL.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">React</span>
+                            <span class="tech-tag bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">TypeScript</span>
+                            <span class="tech-tag bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">Node.js</span>
+                            <span class="tech-tag bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English Test Certificate -->
+                <div class="certificate-card bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-700 rounded-2xl overflow-hidden shadow-lg">
+                    <div class="bg-gradient-to-r from-gray-600 to-gray-800 px-6 py-3 flex items-center justify-between">
+                        <span class="text-white font-bold text-sm uppercase tracking-wide">English Proficiency</span>
+                        <span class="bg-white text-gray-700 px-3 py-1 rounded-full text-xs font-bold">Featured</span>
+                    </div>
+                    <div class="aspect-video relative">
+                        <img src="image/sertifikat/sertifTofl.png" alt="English Proficiency Test" class="w-full h-full object-cover">
+                        <div class="certificate-overlay">
+                            <button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertifTofl.png','English Proficiency Test','Testing Institution','2024')">
+                                <i class="fas fa-eye"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">English Proficiency Test (TOEFL)</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Certified English language proficiency for professional and academic communication.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Certificates -->
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center" data-aos="fade-up">Other Certificates</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-aos="fade-up">
+
+                <!-- Cert 1 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Dasar Pemrograman Web</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">HTML, CSS & JavaScript Fundamentals</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif1.jpg','Belajar Dasar Pemrograman Web','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Membuat Front-End Web</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Responsive Design & Modern CSS Frameworks</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif2.jpg','Belajar Membuat Front-End Web','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Dasar Structured Query Language</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Data Structures & Problem Solving</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif3.jpg','Belajar Dasar SQL','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Back-End Pemula</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Node.js & RESTful API Development</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif4.jpg','Belajar Back-End Pemula','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 5 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card hidden-certificate" style="display:none;">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Dasar AI</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">AI Fundamentals & Machine Learning Basics</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif5.jpg','Belajar Dasar AI','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 6 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card hidden-certificate" style="display:none;">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Dasar Pemrograman</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Programming Fundamentals & Logic</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif6.jpg','Belajar Dasar Pemrograman','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+                <!-- Cert 7 -->
+                <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 card-hover certificate-card hidden-certificate" style="display:none;">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <img src="image/dicoding.jpg" alt="Dicoding" class="w-8 h-8 rounded-lg object-contain">
+                            <div><p class="text-xs font-medium text-gray-600 dark:text-gray-400">Dicoding</p></div>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">2024</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Belajar Dasar Pemrograman JavaScript</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">JavaScript Programming Fundamentals</p>
+                    <div class="certificate-overlay rounded-xl"><button class="certificate-btn" onclick="openCertificateModal('image/sertifikat/sertif7.jpg','Belajar Dasar Pemrograman JavaScript','Dicoding','2024')"><i class="fas fa-eye"></i> View</button></div>
+                </div>
+
+            </div>
+
+            <!-- Show More Certificates Button -->
+            <div class="text-center mt-8">
+                <button id="toggleCertificatesBtn" class="btn-primary">
+                    <span id="certificatesBtnText">Show More Certificates</span>
+                    <i id="certificatesBtnIcon" class="fas fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    Experience & <span class="gradient-text">Education</span>
+                </h2>
+            </div>
+
+            <!-- Experience -->
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6" data-aos="fade-up">Work Experience</h3>
+            <div class="space-y-6 mb-12">
+                <!-- TransJakarta -->
+                <div class="experience-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6" data-aos="fade-up">
+                    <div class="flex items-start gap-4">
+                        <img src="image/transjakrtaLogo.jpeg" alt="TransJakarta" class="w-12 h-12 rounded-xl object-contain border border-gray-200 dark:border-gray-700 flex-shrink-0">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Research Field Surveys Intern</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 font-medium">PT TransJakarta</p>
+                                </div>
+                                <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full font-medium">2024</span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Conducted field research and surveys to gather data for TransJakarta's operational improvements and service quality analysis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIMTI Paramadina -->
+                <div class="experience-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6" data-aos="fade-up">
+                    <div class="flex items-start gap-4">
+                        <img src="image/himtiparamadina_logo.jpeg" alt="HIMTI Paramadina" class="w-12 h-12 rounded-xl object-contain border border-gray-200 dark:border-gray-700 flex-shrink-0">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Web Developer</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 font-medium">HIMTI Universitas Paramadina</p>
+                                </div>
+                                <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full font-medium">2023 - 2024</span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Developed and maintained the organization's website, implementing new features and ensuring responsive design across all devices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6" data-aos="fade-up">Education</h3>
+            <div class="space-y-6 mb-12">
+                <!-- Universitas Paramadina -->
+                <div class="education-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6" data-aos="fade-up">
+                    <div class="flex items-start gap-4">
+                        <img src="image/logoParamadina.png" alt="Universitas Paramadina" class="w-12 h-12 rounded-xl object-contain border border-gray-200 dark:border-gray-700 flex-shrink-0">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">S1 Sistem Informasi</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 font-medium">Universitas Paramadina</p>
+                                </div>
+                                <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full font-medium">2021 - 2025</span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">GPA: 3.66 / 4.00 — Information Systems with focus on web development and software engineering.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DBS Foundation Bootcamp -->
+                <div class="education-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6" data-aos="fade-up">
+                    <div class="flex items-start gap-4">
+                        <img src="image/dicoding.jpg" alt="Dicoding" class="w-12 h-12 rounded-xl object-contain border border-gray-200 dark:border-gray-700 flex-shrink-0">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Fullstack Developer Bootcamp</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 font-medium">DBS Foundation x Dicoding</p>
+                                </div>
+                                <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full font-medium">Feb - Jun 2026</span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Intensive 5-month fullstack bootcamp covering React, TypeScript, Node.js, Express.js, and PostgreSQL.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6" data-aos="fade-up">Achievements</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="achievement-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/Achievement/IDEA_267_Evan Akbarudin_page-0001.jpg" alt="Achievement" class="w-full h-full object-cover achievement-image">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-1">IDEA Competition</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Innovation & Design Excellence Award</p>
+                    </div>
+                </div>
+                <div class="achievement-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/Achievement/beasiswa.jpg" alt="Scholarship" class="w-full h-full object-cover achievement-image">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-1">Beasiswa Prestasi</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Academic Excellence Scholarship</p>
+                    </div>
+                </div>
+                <div class="achievement-card bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/Achievement/mc.jpeg" alt="MC" class="w-full h-full object-cover achievement-image">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-1">Master of Ceremony</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">University Event Host</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                    Get In <span class="gradient-text">Touch</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">Have a project in mind? Let's work together!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div data-aos="fade-right">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Email</p>
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">evanakbarudin@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">WhatsApp</p>
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">+62 896-5235-2433</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <div class="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-gray-600 dark:text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Location</p>
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">Jakarta, Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-colors">
+                        <input type="email" placeholder="Your Email" class="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-colors">
+                        <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-colors resize-none"></textarea>
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-black text-white py-12 relative">
+        <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-gray-700 via-gray-400 to-gray-700"></div>
+        <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-gray-700 hover:bg-gray-600 text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 opacity-0 invisible z-50 flex items-center justify-center">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold gradient-text mb-3">Evan Akbarudin</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Frontend Developer specializing in modern JavaScript frameworks with fullstack capabilities.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-gray-400 hover:text-white text-sm transition-colors">Home</a>
+                        <a href="#about" class="block text-gray-400 hover:text-white text-sm transition-colors">About</a>
+                        <a href="#projects" class="block text-gray-400 hover:text-white text-sm transition-colors">Projects</a>
+                        <a href="#contact" class="block text-gray-400 hover:text-white text-sm transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Connect</h4>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Evanakbar24" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-gray-600 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/evanakbarudin/" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/evanakbarudn/" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-pink-700 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/6289652352433" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-green-700 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center">
+                <p class="text-gray-500 text-sm">© 2025 Evan Akbarudin. Built with HTML, Tailwind CSS & JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
